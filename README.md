@@ -3,8 +3,7 @@
 HTGformer（Heterogeneous Temporal Graph Transformer）复现/实验代码：将异质图按时间快照组织，并使用 **本地 LLM（LLaMA3/Qwen 等）** 生成“节点类型语义嵌入”，用于节点级预测任务（节点分类/链路预测）。
 
 > 说明  
-> - 本仓库默认 **不提交数据与实验输出**：`data/raw/`、`data/processed/`、`data/snapshots/`、`results/`、`checkpoints/`、`wandb/` 已在 `.gitignore` 中忽略。  
-> - `DATASETS.md` / `NEW_DATASET_GUIDE.md` 中部分示例包含 `openai_api_key` 等参数，但当前实现以 **本地 LLM** 为主（见 `llm/llm_encoder.py`）。
+> - 本仓库是自己读到一篇论文《HTGformer: Heterogeneous Temporal Graph Transformer》发现没有源码，根据自己对论文的理解复现了代码，只在OGBN-MAG数据上进行了测试，原文链接附上：https://doi.org/10.1145/3726302.3730209
 
 ## 目录结构
 
@@ -79,8 +78,7 @@ disown
 
 见 `DATASETS.md`，当前内置：
 - `ogbn-mag`（原论文数据集，带年份，可按 2010–2019 生成快照）
-- `dblp`（替代 AMiner）
-- `imdb`（替代 Yelp）
+
 
 ## 快照数据格式
 
