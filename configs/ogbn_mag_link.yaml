@@ -1,0 +1,33 @@
+# OGBN-MAG Link Prediction configuration
+# 学术引用网络链接预测任务
+# 论文 HTGformer_reproduction.md Sec 5.1 参数
+
+dataset: ogbn-mag
+time_steps: 10
+hidden_dim: 64              # 论文要求: 64
+task_type: link_prediction
+target_node_type: paper
+target_relation: cites      # 预测论文引用关系
+
+# Temporal protocol (OGBN-MAG: Train 8 / Val 1 / Test 1)
+history_len: 8              # 论文示例: OGBN-MAG 训练 split 的历史长度为 8
+max_pos_samples: 50000      # None=全量; 大规模时建议设置上限
+neg_ratio: 1.0              # 论文默认建议: 1:1 负采样
+
+# Non-full run (single-GPU bring-up)
+val_edge_ratio: 0.1         # 从训练边中切分验证边用于 early stopping
+max_nodes: 0            # 基于涉及节点采样并重映射 (<=0 表示不采样)
+
+# 模型参数
+num_heads: 4                # 64 / 4 = 16 (head_dim)
+num_layers: 1
+dropout: 0.1
+
+# 训练参数 (论文 Sec 5.1)
+learning_rate: 0.005        # 论文要求: 5e-3
+weight_decay: 0.0005        # 论文要求: 5e-4
+epochs: 500                 # 论文要求: 500
+early_stopping_patience: 25 # 论文要求: patience=25
+num_runs: 5                 # 论文要求: 5 次重复
+
+batch_size: 2048

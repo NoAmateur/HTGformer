@@ -1,0 +1,34 @@
+# OGBN-MAG dataset configuration
+# 学术引用网络，包含论文、作者
+# 论文 HTGformer_reproduction.md Sec 5.1 参数
+
+dataset: ogbn-mag
+time_steps: 10  # 受限于显存，10步需要 >30GB
+hidden_dim: 64              # 论文要求: 64 (不是256)
+task_type: node_classification
+target_node_type: paper
+num_classes: 349
+
+# 模型参数
+num_heads: 4                # 64 / 4 = 16 (head_dim)
+num_layers: 1
+dropout: 0.1
+
+# 训练参数 (论文 Sec 5.1)
+learning_rate: 0.005        # 论文要求: 5e-3
+weight_decay: 0.0005        # 论文要求: 5e-4
+epochs: 500                 # 论文要求: 500
+early_stopping_patience: 25 # 论文要求: patience=25
+num_runs: 5                 # 论文要求: 5 次重复
+
+batch_size: 2048
+
+# OGBN-MAG 常见设定：paper 有特征，其它类型（如 author）无原始特征，用可学习 embedding 补齐。
+trainable_node_features:
+  - author
+
+# Non-full run (single-GPU bring-up)
+# Sampling does not change paper hyperparameters; it only reduces data scale.
+max_train_nodes: 20000
+max_val_nodes: 5000
+max_test_nodes: 5000

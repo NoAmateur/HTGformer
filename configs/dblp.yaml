@@ -1,0 +1,19 @@
+# DBLP Dataset Configuration (替代 AMiner)
+# 学术引用网络，包含作者、论文、术语、会议
+dataset: dblp
+time_steps: 5
+hidden_dim: 128
+task_type: node_classification
+target_node_type: author
+num_classes: 4
+
+# 模型参数
+num_heads: 4
+num_layers: 2
+dropout: 0.1
+
+# 训练参数
+learning_rate: 0.001
+epochs: 100
+batch_size: 32
+

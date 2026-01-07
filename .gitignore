@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+
+# Large datasets / generated artifacts
+data/raw/
+data/processed/
+data/snapshots/
+
+# Training outputs
+checkpoints/
+wandb/
+
+# Logs & temp files
+log/
+log_*/
+results/
+*.log
+nohup.out
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/

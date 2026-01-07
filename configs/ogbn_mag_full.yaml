@@ -1,0 +1,40 @@
+# OGBN-MAG dataset configuration (full graph)
+# 用于尽量对标论文：不做 split 子采样，启用大图省显存策略
+
+dataset: ogbn-mag
+time_steps: 10
+hidden_dim: 64
+task_type: node_classification
+target_node_type: paper
+num_classes: 349
+
+# 模型参数
+num_heads: 4
+num_layers: 1
+dropout: 0.1
+
+# 训练参数
+learning_rate: 0.005
+weight_decay: 0.0005
+epochs: 500
+early_stopping_patience: 25
+num_runs: 1
+
+batch_size: 2048
+
+# OGBN-MAG：author 无原始特征时用可学习 embedding
+trainable_node_features:
+  - author
+
+# Full split（<=0 表示不采样）
+max_train_nodes: 0
+max_val_nodes: 0
+max_test_nodes: 0
+
+# 大图省显存策略
+keep_snapshots_on_cpu: true
+node_batch_size: 1000
+activation_checkpointing: true
+
+# 可选：每个 epoch 只用部分训练节点计算 loss（默认 0 表示全量）
+train_node_sample_per_epoch: 0
